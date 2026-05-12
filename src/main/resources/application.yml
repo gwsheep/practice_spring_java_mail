@@ -1,0 +1,38 @@
+server:
+  port: 9700
+
+spring:
+  application:
+    name: javaMail
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/
+    username:
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  mail:
+    host: smtp.daum.net
+    port: 465
+    username:
+    password:
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+          # trust:   smtp.daum.net
+          connectiontimeout: 5000
+          timeout: 20000
+          writetimeout: 20000
+        debug: true
+
+devgwon:
+  mail:
+    id:
