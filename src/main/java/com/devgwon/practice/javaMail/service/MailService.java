@@ -19,6 +19,7 @@ import org.springframework.mail.MailException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
@@ -37,6 +38,7 @@ public class MailService {
     private static final int MAX_RETRY_COUNT = 2;
 
     @MailSendingLogging
+    @Transactional
     public boolean sendMail(Pages pages) throws CustomException {
 
         MailOutbox outbox = this.saveMailOutbox(pages);
@@ -44,8 +46,8 @@ public class MailService {
             throw new CustomException(ErrorCode.MAIL_WRITE_FAILED, "Mail outbox 저장을 실패하였습니다");
         }
 
-        updateStatusToSending(outbox);
         SimpleMailMessage mailMessage = createMailMessage(outbox);
+        updateStatusToSending(outbox);
         return sendJavaMail(mailMessage, outbox, 0);
 
     }

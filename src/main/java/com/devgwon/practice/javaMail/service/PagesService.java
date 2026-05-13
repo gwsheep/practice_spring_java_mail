@@ -19,9 +19,8 @@ public class PagesService {
     private final PagesRepository pagesRepository;
 
     @Transactional
-    public boolean savePageAndSendMail(PagesCreateRequest request) throws Exception {
+    public Pages savePages(PagesCreateRequest request) throws Exception {
 
-        //1. event : save Page
         Pages pages = null;
         try {
             pages = savePage(request);
@@ -31,9 +30,7 @@ public class PagesService {
         if(pages.getPageId() == null) {
             throw new CustomException(ErrorCode.PAGE_WRITE_FAILED, "저장된 Page가 없습니다");
         }
-
-        //2. mail : send result
-        return mailService.sendMail(pages);
+        return pages;
 
     }
 

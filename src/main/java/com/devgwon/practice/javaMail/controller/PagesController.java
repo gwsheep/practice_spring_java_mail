@@ -2,6 +2,10 @@ package com.devgwon.practice.javaMail.controller;
 
 import com.devgwon.practice.javaMail.dto.PagesCreateRequest;
 import com.devgwon.practice.javaMail.dto.ResponseVO;
+import com.devgwon.practice.javaMail.entity.Pages;
+import com.devgwon.practice.javaMail.exception.CustomException;
+import com.devgwon.practice.javaMail.exception.ErrorCode;
+import com.devgwon.practice.javaMail.service.MailService;
 import com.devgwon.practice.javaMail.service.PagesService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,11 +24,18 @@ import org.springframework.web.bind.annotation.RestController;
 public class PagesController {
 
     private final PagesService pagesService;
+    private final MailService mailService;
 
     @PostMapping("/save")
     public ResponseEntity<ResponseVO> savePage(@Valid @RequestBody PagesCreateRequest request) throws Exception {
-        boolean result = pagesService.savePageAndSendMail(request);
+
+        Pages pages = pagesService.savePages(request);
+        if(pages.getPageId() == null) {
+            throw new CustomException(ErrorCode.PAGE_WRITE_FAILED, "페이지 작성 중 에러가 발생하였습니다");
+        }
+        boolean result = mailService.sendMail(pages);
         return parseResponse(result);
+
     }
 
     //error는 handler로
